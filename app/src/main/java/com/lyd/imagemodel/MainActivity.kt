@@ -162,8 +162,8 @@ fun ImageModelApp(s:EditorState) {
                     Text(if(s.scan) "Capture scan view ${s.views.size+1}" else "Turn a photo into a model",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
                     if(s.views.isEmpty()) {
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                            ModeButton("Single photo",!s.scan,!disabled,{s.setScan(false)},Modifier.weight(1f))
-                            ModeButton("Multi-photo",s.scan,!disabled,{s.setScan(true)},Modifier.weight(1f))
+                            ModeButton("Single photo",!s.scan,!disabled,{s.chooseScanMode(false)},Modifier.weight(1f))
+                            ModeButton("Multi-photo",s.scan,!disabled,{s.chooseScanMode(true)},Modifier.weight(1f))
                         }
                     }
                     Card(Modifier.fillMaxWidth()) {

@@ -68,7 +68,7 @@ class EditorState(app: Application): AndroidViewModel(app) {
             finally { busy=false }
         }
     }
-    fun setScan(value: Boolean) {
+    fun chooseScanMode(value: Boolean) {
         if(views.isNotEmpty() && !value) return
         scan=value
     }
