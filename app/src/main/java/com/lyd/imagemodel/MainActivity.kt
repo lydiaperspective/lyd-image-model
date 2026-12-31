@@ -174,8 +174,8 @@ fun ImageModelApp(s:EditorState) {
                             Text("Pixel 10: use the rear 1× camera. Avoid ultrawide, digital zoom, portrait blur and harsh shadows. Keep the entire object and reference in frame.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    Button(onClick=::capture,enabled=!disabled,modifier=Modifier.fillMaxWidth().height(54.dp)) { Text("Take photo") }
-                    OutlinedButton(onClick={pick.launch("image/*")},enabled=!disabled,modifier=Modifier.fillMaxWidth().height(50.dp)) { Text("Import photo") }
+                    Button(onClick=::capture,enabled=!disabled && s.views.size<9,modifier=Modifier.fillMaxWidth().height(54.dp)) { Text("Take photo") }
+                    OutlinedButton(onClick={pick.launch("image/*")},enabled=!disabled && s.views.size<9,modifier=Modifier.fillMaxWidth().height(50.dp)) { Text("Import photo") }
                     if(s.views.isNotEmpty()) TextButton(onClick={s.returnToScan()},enabled=!disabled,modifier=Modifier.fillMaxWidth()) { Text("Return to accepted views") }
                     Text("Photos and measurements stay on your device. Save SVG or DXF to use your outline in CAD, laser cutting or other design tools.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
